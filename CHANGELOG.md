@@ -1,5 +1,14 @@
 # Changelog
 
+## [2.2.1](https://github.com/RockefellerArchiveCenter/styles/compare/v2.2.0...v2.2.1) (2026-12-03)
+
+
+### Bug Fixes
+
+* Dependency updates and update to reading room timings ([6b7fe1d](https://github.com/RockefellerArchiveCenter/styles/commit/6b7fe1d1e9e9743b89602a3c0073a2fc6815c895))
+* **deps:** Dependency Updates ([3f90687](https://github.com/RockefellerArchiveCenter/styles/commit/3f906872edb98488574391d74832d945eb78a899))
+* **deps:** Scheduled dependency updates ([7d5b385](https://github.com/RockefellerArchiveCenter/styles/commit/7d5b385434d15503ebba68ebd81ae4e8f3b5539e))
+
 ## [2.2.0](https://github.com/RockefellerArchiveCenter/styles/compare/v2.1.6...v2.2.0) (2026-11-10)
 
 
