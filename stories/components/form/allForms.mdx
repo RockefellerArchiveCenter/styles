@@ -19,6 +19,53 @@ With the use of an asterisk, include a required fields legend above the form inp
 - Use validation and error messages to indicate when a form or field submission fails or requires additional information,
 ensuring that the error messages are associated with the relavent input field/s and announced by screen readers.
 
+## Moving focus to errors
+
+When a page reloads because a form has errors, move focus to the first error so that keyboard and screen
+reader users don't have to look for it. Load `form-errors.js` to do this:
+
+```html
+<script src="https://assets.rockarch.org/vX.Y.Z/js/form-errors.min.js"></script>
+```
+
+When the page loads, the script moves focus to the first of these that it finds:
+
+1. The error summary
+2. The first invalid field, or the first input inside of an invalid `fieldset`
+
+If there are no errors, focus doesn't move.
+
+### Error summary
+
+Use an error summary for errors or a list of errors that apply to the whole form. Place it at
+the top of the form. Add `tabindex="-1"` so that it can receive focus.
+
+```html
+<form>
+  <div class="input__error form-error-summary" tabindex="-1">
+    Please enter a correct username and password. Note that both fields may be case-sensitive.
+  </div>
+  <!-- form fields -->
+</form>
+```
+
+### Invalid fields
+
+Add `aria-invalid="true"` to each field with an error, and set `aria-describedby` to the `id` of its error message.
+
+```html
+<div class="input">
+  <label for="email">Email*</label>
+  <input type="email" id="email" name="email" aria-invalid="true" aria-describedby="email-error" required>
+  <div id="email-error" class="input__error">This field is required.</div>
+</div>
+```
+
+### Forms that don't reload the page
+
+The script only runs when a page loads. If a form shows errors without reloading the page, such as in a React application,
+move focus in the application's own code.
+
 ## Related components
 
 - Button
