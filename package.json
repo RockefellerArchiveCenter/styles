@@ -24,7 +24,9 @@
     "lint"
   ],
   "scripts": {
-    "compile": "sass stylesheets/main.scss dist/main.min.css --no-source-map --style=compressed && postcss dist/main.min.css --replace --use autoprefixer",
+    "compile": "yarn compile:css && yarn compile:js",
+    "compile:css": "sass stylesheets/main.scss:dist/main.min.css stylesheets/datatables-theme.scss:dist/datatables-theme.min.css --no-source-map --style=compressed && postcss dist/main.min.css dist/datatables-theme.min.css --replace --use autoprefixer --no-map",
+    "compile:js": "esbuild javascripts/*.js --minify --format=iife --legal-comments=inline --out-extension:.js=.min.js --outdir=dist/js",
     "lint": "npx stylelint 'stylesheets/**/*.scss'",
     "lint-fix": "npx stylelint 'stylesheets/**/*.scss' --fix",
     "test": "jest --testRegex test_ --env=node --passWithNoTests",
@@ -46,6 +48,7 @@
     "@storybook/html-webpack5": "8.6.18",
     "@whitespace/storybook-addon-html": "^6.1.1",
     "css-loader": "^7.1.2",
+    "esbuild": "^0.25.12",
     "handlebars": "^4.7.8",
     "handlebars-loader": "^1.7.3",
     "prettier": "^3.3.3",
