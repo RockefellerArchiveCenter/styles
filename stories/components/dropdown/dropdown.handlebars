@@ -1,10 +1,9 @@
 <div class="dropdown">
-  <button class="btn btn--orange btn--md" {{#if showDropdownItems}}aria-expanded="true"{{else}}aria-expanded="false"{{/if}}>
+  <button class="btn btn--orange btn--md" data-rac-disclosure aria-controls="actions-menu" aria-expanded="false">
     <span class="material-icon material-icon--space-after" aria-hidden="true">{{iconBefore}}</span>
     {{buttonText}}
   </button>
-  {{#if showDropdownItems}}
-  <ul class="list--unstyled dropdown__list dropdown__list--orange dropdown__list--slide-down open">
+  <ul id="actions-menu" class="list--unstyled dropdown__list dropdown__list--orange dropdown__list--slide-down closed">
     <li>
       <a class="btn btn--orange dropdown__btn dropdown__item--orange" href={{linkTarget}}>
         <span class="material-icon" aria-hidden="true">account_balance</span>
@@ -42,5 +41,4 @@
       </button>
     </li>
   </ul>
-  {{/if}}
 </div>

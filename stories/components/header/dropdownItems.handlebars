@@ -1,14 +1,14 @@
 <nav class="nav-center" aria-label="Main">
   <div class="nav-column">
     <div class="hide-on-lg-up">
-      <button id="nav-toggle" class="btn nav__btn--mobile" aria-label="menu" aria-expanded="false">
+      <button class="btn nav__btn--mobile" data-rac-disclosure aria-controls="disclosure-nav" aria-expanded="false" aria-label="Menu">
         <span class="material-icon" aria-hidden="true">menu</span>
       </button>
     </div>
 
-    <ul class="nav__list list--unstyled">
-      <li class="nav__item--dropdown" {{#if showMobileDropdownItems}}style="display: block;"{{/if}}>
-        <button class="nav__btn--dropdown" {{#if showDropdownItems}}aria-expanded="true"{{/if}} aria-controls="id-collections-menu">
+    <ul id="disclosure-nav" class="nav__list list--unstyled closed">
+      <li class="nav__item--dropdown">
+        <button class="nav__btn--dropdown" aria-expanded="{{#if showDropdownItems}}true{{else}}false{{/if}}" aria-controls="id-collections-menu">
           Collections
           <span aria-hidden="true" class="material-icon">keyboard_arrow_down</span>
         </button>
@@ -49,8 +49,8 @@
       </li>
       {{/if}}
 
-      <li class="nav__item--dropdown" {{#if showMobileDropdownItems}}style="display: block;"{{/if}}>
-        <button class="nav__btn--dropdown" aria-expanded="false" aria-controls="id-resources-menu">
+      <li class="nav__item--dropdown">
+        <button class="nav__btn--dropdown" aria-expanded="{{#if showResourcesMenu}}true{{else}}false{{/if}}" aria-controls="id-resources-menu">
           Resources
           <span aria-hidden="true" class="material-icon">keyboard_arrow_down</span>
         </button>
@@ -100,7 +100,7 @@
         </ul>
       </li>
 
-      <li class="nav__item--dropdown" {{#if showMobileDropdownItems}}style="display: block;"{{/if}}>
+      <li class="nav__item--dropdown">
         <button class="nav__btn--dropdown" aria-expanded="false" aria-controls="id-about-menu">
           About Us
           <span aria-hidden="true" class="material-icon">keyboard_arrow_down</span>

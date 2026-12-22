@@ -1,11 +1,10 @@
 import Header from './header.handlebars'
+import '../../../javascripts/disclosure-toggle.js'
 
 export default {
   component: Header,
   title: "Components/Header",
   args:{
-    showMobileNavItems: false,
-    showMobileDropdownItems: false,
     showDropdownItems: false
   }
 };
