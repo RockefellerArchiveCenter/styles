@@ -8,13 +8,12 @@
 
     <ul id="disclosure-nav" class="nav__list list--unstyled closed">
       <li class="nav__item--dropdown">
-        <button class="nav__btn--dropdown" aria-expanded="{{#if showDropdownItems}}true{{else}}false{{/if}}" aria-controls="id-collections-menu">
+        <button class="nav__btn--dropdown" aria-expanded="false" aria-controls="id-collections-menu">
           Collections
           <span aria-hidden="true" class="material-icon">keyboard_arrow_down</span>
         </button>
 
-        {{#if showDropdownItems}}
-        <ul id="id-collections-menu" class="list--unstyled nav__list--dropdown">
+        <ul id="id-collections-menu" class="list--unstyled nav__list--dropdown" hidden>
           <li class="nav__list-item--dropdown">
             <a class="nav__link" href="/about-us/overview#collections">
               <p class="nav__link-title">About Our Collections</p>
@@ -47,14 +46,13 @@
           </li>
         </ul>
       </li>
-      {{/if}}
 
       <li class="nav__item--dropdown">
-        <button class="nav__btn--dropdown" aria-expanded="{{#if showResourcesMenu}}true{{else}}false{{/if}}" aria-controls="id-resources-menu">
+        <button class="nav__btn--dropdown" aria-expanded="false" aria-controls="id-resources-menu">
           Resources
           <span aria-hidden="true" class="material-icon">keyboard_arrow_down</span>
         </button>
-        <ul id="id-resources-menu" class="list--unstyled nav__list--dropdown" hidden="" style="display: none;">
+        <ul id="id-resources-menu" class="list--unstyled nav__list--dropdown" hidden>
           <li class="nav__list-item--dropdown">
             <a class="nav__link" href="https://resource.rockarch.org">
               <p class="nav__link-title">RE:source</p>
@@ -105,7 +103,7 @@
           About Us
           <span aria-hidden="true" class="material-icon">keyboard_arrow_down</span>
         </button>
-        <ul id="id-about-menu" class="list--unstyled nav__list--dropdown" hidden="" style="display: none;">
+        <ul id="id-about-menu" class="list--unstyled nav__list--dropdown" hidden>
           <li class="nav__list-item--dropdown">
             <a class="nav__link" href="/about-us/overview/">
               <p class="nav__link-title">Overview</p>
