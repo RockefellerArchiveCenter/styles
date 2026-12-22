@@ -24,7 +24,7 @@
     "lint"
   ],
   "scripts": {
-    "compile": "yarn compile:css && yarn compile:js",
+    "compile": "yarn compile:css && yarn compile:js && cp -r javascripts/vendor dist/",
     "compile:css": "sass stylesheets/main.scss:dist/main.min.css stylesheets/datatables-theme.scss:dist/datatables-theme.min.css --no-source-map --style=compressed && postcss dist/main.min.css dist/datatables-theme.min.css --replace --use autoprefixer --no-map",
     "compile:js": "esbuild javascripts/*.js --minify --format=iife --legal-comments=inline --out-extension:.js=.min.js --outdir=dist/js",
     "lint": "npx stylelint 'stylesheets/**/*.scss'",
