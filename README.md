@@ -4,10 +4,18 @@ Style library and guide for Rockefeller Archive Center websites.
 ## Getting started
 Install dependencies using `yarn install`.
 
-This project uses [Dart Sass](https://sass-lang.com/dart-sass). Compile SCSS stylesheets to CSS using:
+This project uses [Dart Sass](https://sass-lang.com/dart-sass). Compile SCSS stylesheets to CSS and minify the scripts using:
 ```
 yarn compile
 ```
+
+This creates the following files in `dist/`:
+- `main.min.css`: the style library, from `stylesheets/main.scss`
+- `datatables-theme.min.css`: RAC styles for DataTables, from `stylesheets/datatables-theme.scss`
+- `js/`: a minified copy of each script in `javascripts/`
+- `vendor/`: third-party scripts, copied from `javascripts/vendor/`
+
+Each release is published to `https://assets.rockarch.org/vX.Y.Z/`. See the [Style Guide](https://styles.rockarch.org/) for how to load and use these files.
 
 ## Storybook
 We use [Storybook](https://storybook.js.org/) to help us develop styles and documentation for components and provide and interactive UI. To run Storybook locally, run `yarn storybook`. Storybook should open in a new browser tab.

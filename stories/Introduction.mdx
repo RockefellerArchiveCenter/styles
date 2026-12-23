@@ -4,8 +4,8 @@ the quick development of high-quality, accessible, and maintainable user interfa
 
 ## How to use the library and guide
 1. Import the [RAC Style Library](https://github.com/RockefellerArchiveCenter/styles) CSS
-file into your project, replacing v.x.x.x with the current version of the library:  
-`<link rel="stylesheet" href="https://assets.rockarch.org/vx.x.x/main.min.css">`
+file into your project, replacing vX.Y.Z with the current version of the library:  
+`<link rel="stylesheet" href="https://assets.rockarch.org/vX.Y.Z/main.min.css">`
 
 2. Import specific [image asset files](https://github.com/RockefellerArchiveCenter/styles/tree/base/stylesheets/assets/img), 
 like a favicon or logo, from `https://assets.rockarch.org/img/`.
@@ -15,6 +15,20 @@ noting the best practices and implementation suggestions in the component docume
 
 4. Reference "global" stories and documentation in this guide for available colors, typography,
 and helper classes for UI layout, spacing, and other basic styling utility.
+
+5. If needed, load the optional files below from `https://assets.rockarch.org/vX.Y.Z/`. Only load the ones your
+project uses. The linked documentation explains how to use each one.
+
+### Optional files
+- `js/disclosure-toggle.min.js` opens and closes a menu with a button: [Header](?path=/docs/components-header--docs),
+[Dropdown](?path=/docs/components-dropdown--docs), [Table of Contents](?path=/docs/components-table-of-contents--docs)
+- `js/disclosure-menu.min.js` adds dropdown menus to the navigation: [Header](?path=/docs/components-header--docs)
+- `js/form-errors.min.js` moves focus to form errors:
+[All Form Components](?path=/docs/components-form-all-form-components--docs)
+- `js/toc.min.js` builds a table of contents from the headings on a page:
+[Table of Contents](?path=/docs/components-table-of-contents--docs)
+- `vendor/micromodal.min.js` and `js/modals.min.js` open and close modals: [Modal](?path=/docs/components-modal--docs)
+- `datatables-theme.min.css` adds RAC styles to DataTables: [Table](?path=/docs/components-table--docs)
 
 ## Suggest an improvement
 If there is a component we need, a bug or inconsistency, an opportunity to improvement
