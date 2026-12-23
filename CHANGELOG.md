@@ -1,5 +1,24 @@
 # Changelog
 
+## [2.3.0](https://github.com/RockefellerArchiveCenter/styles/compare/v2.2.1...v2.3.0) (2026-12-23)
+
+
+### Features
+
+* add accessible menu button script and docs ([df7a875](https://github.com/RockefellerArchiveCenter/styles/commit/df7a87532394baa3fb357f1b60f0f3a801d9fb05))
+* add DataTables custom rac theme and docs ([a8c4aee](https://github.com/RockefellerArchiveCenter/styles/commit/a8c4aee2f9b23d11086cd04dd8374edc5c07a712))
+* add error examples for checkboxes and radio buttons + update form-errors to handle fieldsets ([d82834a](https://github.com/RockefellerArchiveCenter/styles/commit/d82834aa0eec390d9bdfcd057f2257aa10360493))
+* add form errors script and docs ([e18fcb9](https://github.com/RockefellerArchiveCenter/styles/commit/e18fcb949a0f2de82b4c6e36c4cda8a20b81993f))
+* add micromodal 0.7.0 script to vendors and docs, document standard modal implementations ([3ac46d1](https://github.com/RockefellerArchiveCenter/styles/commit/3ac46d13ec0df60ea334321bcf4ecdd2039001fc))
+* add script for complex navigation menu ([fd317f9](https://github.com/RockefellerArchiveCenter/styles/commit/fd317f9fbe89dd80c02b0bc42733443a23908630))
+* add table of contents script and docs ([2cdb2f0](https://github.com/RockefellerArchiveCenter/styles/commit/2cdb2f099a2b699420206e31df85d85eae561b52))
+* build shared scripts and dt styles placeholder ([2f05c3d](https://github.com/RockefellerArchiveCenter/styles/commit/2f05c3d185a40a147fa3b76d5d055836873bb6c0))
+
+
+### Bug Fixes
+
+* align DataTables search input with table on small screens ([bbe4107](https://github.com/RockefellerArchiveCenter/styles/commit/bbe41072410fcb50b8ed2bb8eb9315c73ab08a5c))
+
 ## [2.2.1](https://github.com/RockefellerArchiveCenter/styles/compare/v2.2.0...v2.2.1) (2026-12-03)
 
 
