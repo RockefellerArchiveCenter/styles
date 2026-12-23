@@ -173,8 +173,8 @@
 /**
 * Styles for a list of navigation items that contain dropdown lists of
 * sub-navigation items.
-* 1. On small screens, do not display until the dropdown is open. This is
-*    controlled via javascript.
+* 1. On small screens, do not display until the nav list is open. The menu button
+*    opens it by adding the .open class with disclosure-toggle.js.
 **/
 .nav__item--dropdown {
   border: 0;
@@ -183,6 +183,14 @@
 
   @include abs.lg-up {
     box-sizing: content-box;
+    display: inline-block;
+  }
+}
+
+.nav__list.open .nav__item--dropdown {
+  display: block; /* 1 */
+
+  @include abs.lg-up {
     display: inline-block;
   }
 }

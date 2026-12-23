@@ -1,10 +1,10 @@
 import Dropdown from './dropdown.handlebars'
+import '../../../javascripts/disclosure-toggle.js'
 
 export default {
   component: Dropdown,
   title: "Components/Dropdown",
   args:{
-    showDropdownItems: false,
     buttonText:'Actions',
     iconBefore: 'settings',
     linkTarget: '#'

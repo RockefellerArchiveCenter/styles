@@ -33,13 +33,21 @@ menus and menubars.
 No known issues.
 
 ## Basic implementation
-Use javascript to:
-- Enable the button to open and close the dropdown menu
-- Toggle aria-expanded values to `true` or `false` on the button.
-- Toggle the closed/open CSS classes on the `dropdown__list` element
-- Implement handling Esc and user focus outside of the dropdown to close the dropdown
-- Implement Esc setting focus back to the button control.
+Load `disclosure-toggle.js` to open and close the dropdown menu:
 
-To open/close the dropdown, switch to the Canvas tab and toggle the "showDropdownItems" switch.
+```html
+<script src="https://assets.rockarch.org/vX.Y.Z/js/disclosure-toggle.min.js"></script>
+```
+
+- Add `data-rac-disclosure`, `aria-expanded="false"` and `aria-controls` to the button. Set `aria-controls`
+to the `id` of the `dropdown__list` element.
+- Add the `closed` class to the `dropdown__list` element.
+
+The script then:
+- Changes `aria-expanded` on the button and swaps the `closed` and `open` classes on the list
+- Closes the dropdown on Esc and returns focus to the button
+- Closes the dropdown when a user moves focus out of it or selects something outside of it
+
+React applications can't load this script, but should follow the same behavior.
 
 <Story of={stories.basic} />

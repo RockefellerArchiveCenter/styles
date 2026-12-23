@@ -1,13 +1,10 @@
 import Header from './header.handlebars'
+import '../../../javascripts/disclosure-menu.js'
+import '../../../javascripts/disclosure-toggle.js'
 
 export default {
   component: Header,
-  title: "Components/Header",
-  args:{
-    showMobileNavItems: false,
-    showMobileDropdownItems: false,
-    showDropdownItems: false
-  }
+  title: "Components/Header"
 };
 
 export const withTextBrand = (args) => Header(
@@ -38,6 +35,13 @@ export const withDropdownItems = (args) => Header(
     withDropdownItems: true
   }
 )
+// disclosure-menu.js starts on the window's load event, which is usually over before a story renders
+withDropdownItems.play = () => {
+  if (document.readyState === 'complete') {
+    window.dispatchEvent(new Event('load'))
+  }
+}
+withDropdownItems.parameters = { docs: { story: { autoplay: true } } }
 
 export const withSocialIcons = () => Header(
   {

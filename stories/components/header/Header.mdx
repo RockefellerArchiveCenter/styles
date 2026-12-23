@@ -35,25 +35,65 @@ by applying the `header--blue` class:
 
 <Story of={stories.withTextBrand} />
 
-## Simple Navigation Links
+## Simple navigation links
 
 The header can contain navigation items. These can be simple links. Use the `header--blue`
-class in this case. On small screens, the navigation items are replaced by a button and
-with a dropdown that shows the links. To see what this looks like, switch to the Canvas
-tab and toggle the "hideMobileNavItems" switch on a mobile view.
+class in this case. On small screens, the navigation items are replaced by a menu button that
+opens a dropdown that shows the links. To see what this looks like, open the story, switch to a mobile
+view and select the menu button. See [Menu button on small screens](#menu-button-on-small-screens)
+for how to set it up.
 
 <Story of={stories.withNavItems} />
 
-## Complex Navigation Links
+## Complex navigation links
 
 The header can also contain dropdown menus for more complex navigation. Use either `header--white` or
-`header--blue` classes to style this menu. To see what this looks like, switch to the Canvas
-tab and toggle the "showDropdownItems" switch on any screensize, and the "showmobileDropdownItems"
-on a mobile view. Use javascript to implement the function to show/hide the mobile `id="nav-toggle"` button.
+`header--blue` classes to style this menu. On small screens, the navigation items are replaced
+by a menu button. See [Dropdown menus in complex navigation](#dropdown-menus-in-complex-navigation) and
+[Menu button on small screens](#menu-button-on-small-screens) for how to set them up.
 
 <Story of={stories.withDropdownItems} />
 
-## Social Media Icons
+## Menu button on small screens
+
+Load `disclosure-toggle.js` to make the menu button work for both simple and complex navigation:
+
+```html
+<script src="https://assets.rockarch.org/vX.Y.Z/js/disclosure-toggle.min.js"></script>
+```
+
+The button needs:
+
+- `data-rac-disclosure`, which is how the script finds it
+- `aria-controls`, set to the `id` of the list it opens: `nav-toggle-menu` for simple navigation, or
+`disclosure-nav` for complex navigation
+- `aria-expanded="false"`
+- `aria-label="Menu"`, because the button only contains an icon
+
+Add the `closed` class to the list. The script then changes `aria-expanded` on the button and swaps `closed`
+and `open` on the list. The menu also closes when a user presses Esc, moves focus out of it, or selects
+something outside of it.
+
+## Dropdown menus in complex navigation
+
+Load `disclosure-menu.js` to open and close the dropdown menus. Load `disclosure-toggle.js` too, for the menu button:
+
+```html
+<script src="https://assets.rockarch.org/vX.Y.Z/js/disclosure-menu.min.js"></script>
+<script src="https://assets.rockarch.org/vX.Y.Z/js/disclosure-toggle.min.js"></script>
+```
+
+The navigation needs:
+
+- `id="disclosure-nav"` on the `nav__list` element, which is how the script finds it
+- `aria-expanded="false"` and `aria-controls` on each `nav__btn--dropdown` button. Set `aria-controls` to the `id`
+of the list it opens.
+- `hidden` on each `nav__list--dropdown` element, inside of the same list item as its button
+
+Only one dropdown is open at a time. Users can move through the buttons and links with the arrow, Home and End keys.
+Esc closes the open dropdown and returns focus to its button. On small screens, pressing Esc again closes the whole menu.
+
+## Social media icons
 
 Social media icons can also be added. These are styled to work with either the `header--white` or `header--blue`
 themes.
