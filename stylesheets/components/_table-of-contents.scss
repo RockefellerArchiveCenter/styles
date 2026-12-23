@@ -22,6 +22,25 @@
   width: 100%;
 }
 
+/**
+* Styles for opening and closing the table of contents on small screens
+* 1. Hide the table of contents when it is closed to prevent it from being focusable and accessible to screen readers.
+* 2. Always show the table of contents on large screens.
+**/
+.toc.closed {
+  display: none; /* 1 */
+
+  @include abs.lg-up {
+    display: block; /* 2 */
+  }
+}
+
+.toc__toggle {
+  @include abs.lg-up {
+    display: none; /* 2 */
+  }
+}
+
 .toc__list {
   margin: 0;
   padding: 0;

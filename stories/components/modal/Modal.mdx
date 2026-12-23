@@ -55,3 +55,85 @@ margin of `10%`. You can adjust modal size in local styles by adjusting those pr
 percentage values.
 
 <Story of={stories.basic} height='500px'/>
+
+## Opening and closing modals
+
+### With Micromodal
+
+Load [Micromodal](https://micromodal.vercel.app/) and `modals.js`:
+
+```html
+<script src="https://assets.rockarch.org/vX.Y.Z/vendors/micromodal.min.js"></script>
+<script src="https://assets.rockarch.org/vX.Y.Z/js/modals.min.js"></script>
+```
+
+Place the `modal` element inside of a `modal__overlay` element with an `id`. Set `data-micromodal-trigger` to that `id`
+on the button that opens the modal, and add `data-micromodal-close` to each button that closes it:
+
+```html
+<button class="btn btn--blue btn--md" data-micromodal-trigger="modal-request">Request Item</button>
+
+<div id="modal-request" class="modal__overlay" aria-hidden="true">
+  <div class="modal" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="modal-request-title">
+    <div class="modal__header">
+      <h2 id="modal-request-title" class="modal__header-title">Request Item</h2>
+      <button class="modal__header-button" aria-label="Close" data-micromodal-close>
+        <span class="material-icon" aria-hidden="true">close</span>
+      </button>
+    </div>
+    <div class="modal__body">
+      <p>Are you sure you want to request this item?</p>
+      <button class="btn btn--orange btn--sm">Request</button>
+      <button class="btn btn--gray btn--sm" data-micromodal-close>Cancel</button>
+    </div>
+  </div>
+</div>
+```
+
+Add these styles to the application, because they aren't part of the style library:
+
+```css
+.modal__overlay {
+  display: none;
+}
+
+.modal__overlay.is-open {
+  display: block;
+}
+```
+
+Micromodal moves focus into the modal and keeps it there, closes the modal on Esc, and returns focus to the button that
+opened it. The page behind the modal doesn't scroll while it is open.
+
+### With React
+
+In React applications, use [react-modal](https://reactcommunity.org/react-modal/) with the style library's classes:
+
+```jsx
+<Modal
+  isOpen={props.isOpen}
+  onRequestClose={props.toggleModal}
+  aria={{ labelledby: 'modal-confirm-title' }}
+  className='modal'
+  overlayClassName='modal__overlay'>
+  <div className='modal__header'>
+    <h2 id='modal-confirm-title' className='modal__header-title'>{props.title}</h2>
+    <button className='modal__header-button' aria-label='Close' onClick={props.toggleModal}>
+      <span className='material-icon' aria-hidden='true'>close</span>
+    </button>
+  </div>
+  <div className='modal__body'>
+    {props.message}
+  </div>
+</Modal>
+```
+
+Call `Modal.setAppElement()` once when the application starts, with the element that contains the application. This hides
+the rest of the page from screen readers while a modal is open:
+
+```jsx
+Modal.setAppElement(document.getElementById('root'));
+```
+
+The application doesn't need the extra styles above, because react-modal only adds the overlay to the page while the
+modal is open.

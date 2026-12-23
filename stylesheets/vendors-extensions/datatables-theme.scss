@@ -1,0 +1,169 @@
+@charset "UTF-8";
+
+// -----------------------------------------------------------------------------
+// RAC theme for DataTables, compiled to its own file: datatables-theme.min.css.
+// Apps should load it straight after the default DataTables CSS.
+//
+// Works with DataTables 2.3 and 3.
+// -----------------------------------------------------------------------------
+
+@use '../abstracts' as abs;
+
+/* stylelint-disable max-nesting-depth, no-descending-specificity, selector-class-pattern, selector-max-compound-selectors, selector-no-qualifying-type */
+
+/**
+* Match the cell padding of the RAC table component
+**/
+table.dataTable > thead > tr > th,
+table.dataTable > thead > tr > td {
+  padding: 10px 20px;
+}
+
+table.dataTable > tbody > tr > th,
+table.dataTable > tbody > tr > td {
+  padding: 20px;
+}
+
+/**
+* Styles for sortable column headers
+* 1. Increases contrast for the arrows for unselected sort directions.
+* 2. DataTables puts keyboard focus on the arrows, use RAC focus styles.
+**/
+table.dataTable thead > tr > :is(th, td) {
+  &:is(.dt-orderable-asc, .dt-orderable-desc):hover {
+    outline: 2px solid abs.$mortar-grey;
+  }
+
+  &:is(.dt-orderable-asc, .dt-orderable-desc, .dt-ordering-asc, .dt-ordering-desc) .dt-column-order {
+    &::before,
+    &::after {
+      opacity: 0.55; /* 1 */
+    }
+  }
+
+  &.dt-ordering-asc .dt-column-order::before,
+  &.dt-ordering-desc .dt-column-order::after {
+    opacity: 1; /* 1 */
+  }
+
+  .dt-column-order:focus-visible { /* 2 */
+    @include abs.focus-default;
+  }
+}
+
+/**
+* Scroll horizontally when the table is too wide for the screen
+**/
+.dt-layout-table .dt-layout-full {
+  overflow-x: auto;
+}
+
+/**
+* Loading indicator color
+**/
+div.dt-processing > div:last-child > div {
+  background: abs.$regal-blue;
+}
+
+/**
+* Styles for the search input and the entries per page select
+* 1. Matches the select component in _inputs.scss
+* 2. Matches the search form component in _search-form.scss, with less padding
+**/
+.dt-layout-row label {
+  font-size: 16px;
+}
+
+div.dt-container .dt-length select { /* 1 */
+  background-color: abs.$white;
+  border: 1px solid abs.$night-grey;
+  border-radius: 3px;
+  padding: 6px;
+  width: auto;
+
+  &:focus {
+    @include abs.focus-default;
+  }
+}
+
+div.dt-container .dt-search input { /* 2 */
+  appearance: none;
+  background-color: abs.$white;
+  border: 1px solid abs.$night-grey;
+  border-radius: 0;
+  font-size: 18px;
+  margin-left: 0;
+  padding: 10px;
+  width: 100%;
+
+  @include abs.md-up {
+    margin-left: 3px;
+    width: 400px;
+  }
+
+  &:focus {
+    @include abs.focus-inset;
+  }
+}
+
+/**
+* Styles to match the pagination component in _pagination.scss
+* 1. DataTables uses !important for these properties.
+* 2. The arrows are text, so make them about the same size as the icons in the pagination component
+*    and center them with the page numbers.
+**/
+.dt-paging {
+  font-family: abs.$sans-serif-stack;
+  font-size: 17px;
+}
+
+div.dt-container .dt-paging .dt-paging-button {
+  align-items: center;
+  display: inline-flex;
+  justify-content: center;
+  line-height: normal;
+  margin: 0 2px;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0;
+  vertical-align: middle;
+
+  &:is(.first, .previous, .next, .last) { /* 2 */
+    font-size: 28px;
+    line-height: 20px;
+    padding-bottom: 4px;
+  }
+
+  &,
+  &:is(:hover, :active),
+  &:is(.current, .disabled),
+  &:is(.current, .disabled):is(:hover, :active) {
+    background: none;
+    border: 0;
+    box-shadow: none;
+  }
+
+  &,
+  &:hover {
+    color: abs.$umber-brown !important; /* 1 */
+  }
+
+  &:hover {
+    text-decoration: underline !important; /* 1 */
+  }
+
+  &:is(.current, .disabled),
+  &:is(.current, .disabled):hover {
+    color: abs.$night-grey !important; /* 1 */
+    cursor: default;
+    text-decoration: none !important; /* 1 */
+  }
+
+  &:focus-visible {
+    @include abs.focus-default;
+  }
+}
+
+div.dt-container .dt-paging .ellipsis {
+  padding: 0 2px;
+}

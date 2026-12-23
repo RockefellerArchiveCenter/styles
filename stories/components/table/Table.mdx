@@ -45,3 +45,20 @@ perform an action. When adding inputs in a table:
   - Each field needs an aria-labelledby pointing to the IDs of the column and row header (separated by a space).
 
 <Story of={stories.withInputs} />
+
+## With DataTables
+
+[DataTables](https://datatables.net/) is one option for tables that require sort, search, or pagination features.
+Use the RAC datatables theme to customize styles. Tested with DataTables 2.3 and 3.
+
+Each application loads its own copy of DataTables. Load the CSS in this order, because
+the RAC datatables theme overrides the default DataTables styles.
+
+The second file is the application's own copy of the DataTables CSS, and its name may vary. If the application
+has its own DataTables styles, load them after the theme.
+
+```html
+<link rel="stylesheet" href="https://assets.rockarch.org/vX.Y.Z/main.min.css">
+<link rel="stylesheet" href="/path/to/dataTables.dataTables.min.css">
+<link rel="stylesheet" href="https://assets.rockarch.org/vX.Y.Z/datatables-theme.min.css">
+```

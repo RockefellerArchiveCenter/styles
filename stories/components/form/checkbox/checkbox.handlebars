@@ -1,4 +1,5 @@
 <div class="input-group">
-  <input type="checkbox" class="checkbox {{class}}" id="{{name}}" name="{{name}}"{{#if required}} required{{/if}}>
+  <input type="checkbox" class="checkbox {{class}}" id="{{name}}" name="{{name}}"{{#if invalid}} aria-invalid="true" aria-describedby="{{name}}-error"{{/if}}{{#if required}} required{{/if}}>
   <label for="{{name}}" class="{{class}}">{{text}}{{#if required}} *{{/if}}</label>
+  {{#if invalid}}<div id="{{name}}-error" class="input__error">This field is required.</div>{{/if}}
 </div>

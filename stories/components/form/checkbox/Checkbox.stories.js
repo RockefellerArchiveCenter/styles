@@ -25,3 +25,22 @@ groupedCheckboxes.args = {
   legend: 'Format',
   items: checkboxItems
 }
+
+export const withError = (args) => Checkbox(args)
+withError.args = {
+  ...required.args,
+  name: 'important',
+  invalid: true
+}
+
+export const groupWithError = (args) => CheckboxGroup(args)
+groupWithError.args = {
+  legend: 'Allowed Algorithm(s) for Manifest Files',
+  name: 'manifests_allowed',
+  items: [
+    { text: 'sha256', name: 'sha256' },
+    { text: 'sha512', name: 'sha512' }
+  ],
+  required: true,
+  invalid: true
+}
