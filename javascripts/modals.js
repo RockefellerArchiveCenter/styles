@@ -1,5 +1,5 @@
 /**
- * Starts Micromodal, which opens and closes modals. Load vendor/micromodal.min.js too.
+ * Starts Micromodal, which opens and closes modals. Load vendors/micromodal.min.js too.
  *
  * Markup:
  *   <button data-micromodal-trigger="modal-name">…</button>

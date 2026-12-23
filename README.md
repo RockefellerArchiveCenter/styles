@@ -11,9 +11,9 @@ yarn compile
 
 This creates the following files in `dist/`:
 - `main.min.css`: the style library, from `stylesheets/main.scss`
-- `datatables-theme.min.css`: RAC styles for DataTables, from `stylesheets/datatables-theme.scss`
+- `datatables-theme.min.css`: RAC styles for DataTables, from `stylesheets/vendors-extensions/datatables-theme.scss`
 - `js/`: a minified copy of each script in `javascripts/`
-- `vendor/`: third-party scripts, copied from `javascripts/vendor/`
+- `vendors/`: third-party scripts, copied from `javascripts/vendors/`
 
 Each release is published to `https://assets.rockarch.org/vX.Y.Z/`. See the [Style Guide](https://styles.rockarch.org/) for how to load and use these files.
 
