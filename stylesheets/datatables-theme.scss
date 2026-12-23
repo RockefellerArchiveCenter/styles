@@ -92,10 +92,12 @@ div.dt-container .dt-search input { /* 2 */
   border: 1px solid abs.$night-grey;
   border-radius: 0;
   font-size: 18px;
+  margin-left: 0;
   padding: 10px;
   width: 100%;
 
   @include abs.md-up {
+    margin-left: 3px;
     width: 400px;
   }
 
