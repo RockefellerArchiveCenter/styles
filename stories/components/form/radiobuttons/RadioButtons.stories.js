@@ -29,7 +29,17 @@ required.args = {
 export const helpText = (args) => RadioButtons(args)
 helpText.args = {
   legend: 'Select your favorite fruit',
+  name: 'fruit',
   items: radiobuttonsItems,
   helpText: true
+}
+
+export const withError = (args) => RadioButtons(args)
+withError.args = {
+  legend: 'Select your favorite fruit',
+  name: 'fruit',
+  items: radiobuttonsItems,
+  required: true,
+  invalid: true
 }
 

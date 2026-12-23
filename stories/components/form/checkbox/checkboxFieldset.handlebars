@@ -1,9 +1,10 @@
-<fieldset>
-  <legend>{{legend}}</legend>
+<fieldset{{#if invalid}} aria-describedby="{{name}}-error"{{/if}}>
+  <legend>{{legend}}{{#if required}} *{{/if}}</legend>
   {{#each items}}
   <div class="input-group">
     <input type="checkbox" class="checkbox checkbox--blue" id="{{this.name}}" name="{{this.name}}">
     <label for="{{this.name}}" class="checkbox--blue">{{this.text}}</label>
   </div>
   {{/each}}
+  {{#if invalid}}<div id="{{name}}-error" class="input__error">Select at least one.</div>{{/if}}
 </fieldset>

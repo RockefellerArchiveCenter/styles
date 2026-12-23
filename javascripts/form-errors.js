@@ -2,7 +2,8 @@
  * Moves focus to form errors after a page load.
  *
  * 1. If error summary is present (`.form-error-summary`), focus moves there.
- * 2. If any input has an inline error (`aria-invalid="true"`), focus moves to the first invalid input.
+ * 2. If any input has an inline error (`aria-invalid="true"`), or a fieldset contains an error message
+ *    (`.input__error`), focus moves to the first one.
  * 3. For fieldset elements that aren't focusable by default, focus moves to the first input.
  *
  */
@@ -14,7 +15,9 @@ document.addEventListener('DOMContentLoaded', function () {
       return;
     }
 
-    var firstInvalidField = document.querySelector('[aria-invalid="true"]');
+    var firstInvalidField = document.querySelector(
+      '[aria-invalid="true"], fieldset:has(.input__error):not(:has([aria-invalid="true"]))'
+    );
     if (!firstInvalidField) {
       return;
     }

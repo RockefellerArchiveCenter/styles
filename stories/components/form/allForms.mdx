@@ -31,7 +31,7 @@ reader users don't have to look for it. Load `form-errors.js` to do this:
 When the page loads, the script moves focus to the first of these that it finds:
 
 1. The error summary
-2. The first invalid field, or the first input inside of an invalid `fieldset`
+2. The first invalid field, or the first input inside of a `fieldset` with an error
 
 If there are no errors, focus doesn't move.
 
@@ -60,6 +60,9 @@ Add `aria-invalid="true"` to each field with an error, and set `aria-describedby
   <div id="email-error" class="input__error">This field is required.</div>
 </div>
 ```
+
+For groups of checkboxes or radio buttons, see [Checkbox](?path=/docs/components-form-checkbox--docs#displaying-errors)
+and [Radio Buttons](?path=/docs/components-form-radiobuttons--docs#displaying-errors).
 
 ### Forms that don't reload the page
 

@@ -1,5 +1,5 @@
-<fieldset>
-  <legend {{#if required}}aria-required="true" role="radiogroup"{{/if}}{{#if helpText}}aria-describedby="{{this.name}}-help"{{/if}}>{{legend}}{{#if required}} *{{/if}}</legend>
+<fieldset{{#if required}} role="radiogroup" aria-required="true"{{/if}}{{#if invalid}} aria-invalid="true" aria-describedby="{{name}}-error"{{/if}}{{#if helpText}} aria-describedby="{{name}}-help"{{/if}}>
+  <legend>{{legend}}{{#if required}} *{{/if}}</legend>
   {{#if items}}
     {{#each items}}
       <div class="input-group">
@@ -7,7 +7,8 @@
         <label for="{{this.value}}">{{this.text}}</label>
       </div>
     {{/each}}
-    {{#if helpText}}<div id="{{this.name}}-help" class="input__help-text">Choose your preferred fruit from the choices.</div>{{/if}}
+    {{#if helpText}}<div id="{{name}}-help" class="input__help-text">Choose your preferred fruit from the choices.</div>{{/if}}
+    {{#if invalid}}<div id="{{name}}-error" class="input__error">This field is required.</div>{{/if}}
   {{else if colors}}
     {{#each colors}}
       <div class="input-group">

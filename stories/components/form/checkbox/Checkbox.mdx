@@ -52,3 +52,14 @@ This should be handled by including the "*" character as part of the legend and,
 add form validation and associated error messages to enforce the requirement.
 
 <Story of={stories.groupedCheckboxes} />
+
+## Displaying errors
+
+To move focus to errors when a page loads, see
+[All Form Components](?path=/docs/components-form-all-form-components--docs#moving-focus-to-errors).
+
+<Story of={stories.withError} />
+
+For a group of checkboxes, place the error message inside of the `fieldset` and add `aria-describedby` to the `fieldset`.
+
+<Story of={stories.groupWithError} />

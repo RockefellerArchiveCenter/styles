@@ -18,8 +18,8 @@ To allow multiple selections, use the checkbox component instead.
 - The set of radio buttons must have an associated legend.
 - Each radio button must have a clear and concise label.
 - Users should be warned if selecting a radio button will cause a change in context.
-- If the radio buttons are a required part of the form, include the `required` or `aria-required` property
-  and apply `role="radio"` to the legend, indicate that it is required, and use a form validation message for errors.
+- If the radio buttons are a required part of the form, add `role="radiogroup"` and `aria-required="true"` to the
+  `fieldset`, indicate that it is required, and use a form validation message for errors.
 
 ## Related components
 
@@ -46,4 +46,13 @@ input to see the different color options:
 
 ## Help text
 <Story of={stories.helpText} />
+
+## Displaying errors
+
+Add `role="radiogroup"`, `aria-invalid="true"` and `aria-describedby` to the `fieldset`, not to each radio button.
+
+To move focus to errors when a page loads, see
+[All Form Components](?path=/docs/components-form-all-form-components--docs#moving-focus-to-errors).
+
+<Story of={stories.withError} />
 
