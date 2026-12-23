@@ -9,7 +9,7 @@
       <ul class="list--unstyled toc__list">
         {{#each listItems}}
         <li>
-          <a class="toc__link-item {{#if this.active}}active{{/if}}" href="#{{this.text}}">{{this.text}}</a>
+          <a class="toc__link-item {{#if this.active}}active{{/if}}"{{#if this.active}} aria-current="true"{{/if}} href="#{{this.text}}">{{this.text}}</a>
         </li>
         {{/each}}
       </ul>
@@ -17,7 +17,7 @@
       <ul class="list--unstyled toc__list">
         {{#each listItems}}
         <li>
-          <a class="toc__link-item {{#if this.active}}active{{/if}}" href="#{{this.text}}">{{this.text}}</a>
+          <a class="toc__link-item {{#if this.active}}active{{/if}}"{{#if this.active}} aria-current="true"{{/if}} href="#{{this.text}}">{{this.text}}</a>
         </li>
         {{/each}}
       </ul>
@@ -30,9 +30,12 @@
   {{#if skipNavigation}}
     <a href="#documentation" class="toc__skip-link toc__skip-link--orange">Skip navigation</a>
   {{/if}}
-  <div class="toc {{class}}" id="toc-link-group">
+  {{#if pageMenu}}
+    <button class="btn btn--md btn--orange toc__toggle" data-rac-disclosure aria-controls="toc-link-group" aria-expanded="false">Page Menu</button>
+  {{/if}}
+  <div class="toc {{class}}{{#if pageMenu}} closed{{/if}}" id="toc-link-group">
     {{#each listItems}}
-      <a class="toc__link-item {{#if this.active}}active{{/if}}" href="#{{this.text}}">{{this.text}}</a>
+      <a class="toc__link-item {{#if this.active}}active{{/if}}"{{#if this.active}} aria-current="true"{{/if}} href="#{{this.text}}">{{this.text}}</a>
     {{/each}}
   </div>
 </nav>

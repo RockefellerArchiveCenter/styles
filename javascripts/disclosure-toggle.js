@@ -9,6 +9,7 @@
  *    changed together. All other styles come from CSS.
  * 2. An open panel closes on Esc, on a click or focus outside of it, and at the large breakpoint. 
  *    Esc also returns focus to the button.
+ * 3. An open panel closes when a link in it goes to a section of the same page.
  *
  * Based on https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/examples/disclosure-navigation/
  */
@@ -46,6 +47,9 @@ document.addEventListener('click', (event) => {
     setOpen(toggle, !isOpen(toggle));
   }
   closeIfOutside(event.target);
+  if (event.target.closest('a[href^="#"]')) {
+    getOpenToggles().forEach((openToggle) => setOpen(openToggle, false));
+  }
 });
 
 document.addEventListener('focusin', (event) => closeIfOutside(event.target));

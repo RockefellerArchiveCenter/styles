@@ -15,12 +15,9 @@ without having to scroll.
 
 ## Best practices
 
-- Use the `#toc-link-group` id selector for building the table of contents from
-page headings in a script.
-
-- Optionally use `class="active"` to indicate when a specific section of contents is
-visible on the page, if that functionality is built into the table of contents
-implementation.
+- Build the links from the page's headings with a script. See
+[Building links from headings](#building-links-from-headings).
+- Optionally, use `class="active"` and `aria-current="true"` to highlight the link for the current section.
 - Optionally, use the `toc--sticky` class to make the the table contents position
 sticky as a user scrolls down the page.
 
@@ -41,6 +38,53 @@ The table of contents comes in a variety of colors. Use the `toc--neutral`,
 <Story of={stories.blue} />
 
 <Story of={stories.orange} />
+
+## Building links from headings
+
+Load `toc.js` to build the links:
+
+```html
+<script src="https://assets.rockarch.org/vX.Y.Z/js/toc.min.js"></script>
+```
+
+Add `data-rac-toc` to the element where the links should go. Leave it empty in the HTML, because the script adds a
+link to each `h2` on the page that has an `id`:
+
+```html
+<nav class="toc--sticky" aria-label="Page Content">
+  <div class="toc toc--orange" id="toc-link-group" data-rac-toc></div>
+</nav>
+```
+
+These options can be added to the same element as `data-rac-toc`:
+
+- **`data-rac-toc-headings`**: By default, the script uses every `h2` that has an `id`. To choose which headings it uses,
+set this to a CSS selector. For example, `data-rac-toc-headings="#content h2"` only uses `h2`s inside of the element with
+`id="content"`. The headings still need an `id`.
+- **`data-rac-toc-highlight`**: Highlights the current section as a user scrolls. The script adds `active` and
+`aria-current="true"` to the link for the last section with a heading that has come into view.
+
+The script also handles these cases:
+
+- If the element is a `ul` or `ol`, the script puts each link inside of an `li`.
+- If there are no headings to link to, the script removes the element and its Page Menu button.
+
+## Page Menu button on small screens
+
+To replace the table of contents with a button on small screens, load `disclosure-toggle.js`:
+
+```html
+<script src="https://assets.rockarch.org/vX.Y.Z/js/disclosure-toggle.min.js"></script>
+```
+
+- Add `toc__toggle`, `data-rac-disclosure`, `aria-expanded="false"` and `aria-controls` to the button. Set
+`aria-controls` to the `id` of the `toc` element.
+- Add the `closed` class to the `toc` element.
+
+On large screens, the table of contents is always visible and the button is hidden. The table of contents also closes
+when a user presses Esc, selects a link to a section, or moves out of it.
+
+<Story of={stories.withPageMenu} />
 
 ## Adding nested sections with link titles
 
